@@ -1,0 +1,39 @@
+﻿<Page x:Class="antbank.HistoryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Historia Transakcji">
+
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+            <Button Content="&lt; Wróć" Click="BtnBack_Click" Background="Transparent" Foreground="Gray" Width="80"/>
+            <TextBlock Text="HISTORIA OPERACJI" FontSize="28" FontWeight="Bold" Foreground="{StaticResource PrimaryColor}" VerticalAlignment="Center" Margin="20,0,0,0"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="1" x:Name="dgHistory" AutoGenerateColumns="False" IsReadOnly="True" 
+                  Background="{StaticResource SurfaceColor}" RowBackground="#2C2C2C" AlternatingRowBackground="#353535"
+                  HeadersVisibility="Column" BorderThickness="0" Foreground="White">
+
+            <DataGrid.Resources>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#121212"/>
+                    <Setter Property="Foreground" Value="Gray"/>
+                    <Setter Property="Padding" Value="10"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                </Style>
+            </DataGrid.Resources>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="DATA" Binding="{Binding Date}" Width="150"/>
+                <DataGridTextColumn Header="TYP" Binding="{Binding Type}" Width="100"/>
+                <DataGridTextColumn Header="OPIS" Binding="{Binding Description}" Width="*"/>
+                <DataGridTextColumn Header="KWOTA (PLN)" Binding="{Binding Amount}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

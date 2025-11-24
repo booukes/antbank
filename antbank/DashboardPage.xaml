@@ -1,0 +1,58 @@
+﻿<Page x:Class="antbank.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Dashboard">
+
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
+            <StackPanel>
+                <TextBlock x:Name="lblWelcome" Text="Cześć!" FontSize="24" FontWeight="Bold"/>
+                <TextBlock x:Name="lblAccountNum" Text="PL00 0000 0000..." FontSize="14" Foreground="Gray" Margin="0,5,0,0"/>
+            </StackPanel>
+            <Button Content="Wyloguj" Background="{StaticResource DangerColor}" Click="BtnLogout_Click" Width="100"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="{StaticResource SurfaceColor}" CornerRadius="15" Margin="0,30,0,30" Padding="30">
+            <StackPanel>
+                <TextBlock Text="DOSTĘPNE ŚRODKI" FontSize="14" Foreground="Gray"/>
+                <TextBlock x:Name="lblBalance" Text="0.00 PLN" FontSize="48" FontWeight="Bold" Foreground="{StaticResource PrimaryColor}" Margin="0,10,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="4" Click="BtnHistory_Click" Background="#2C2C2C" Width="150" Height="150">
+                <StackPanel>
+                    <TextBlock Text="📜" FontSize="40" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Historia" FontSize="18" FontWeight="Bold" Foreground="White" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Button>
+
+            <Button Grid.Column="0" Click="BtnTransfer_Click" Background="#2C2C2C" Width="150" Height="150">
+                <StackPanel>
+                    <TextBlock Text="💸" FontSize="40" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Wykonaj Przelew" FontSize="18" FontWeight="Bold" Foreground="White" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Button>
+
+            <Button Grid.Column="2" Click="BtnATM_Click" Background="#2C2C2C" Width="150" Height="150">
+                <StackPanel>
+                    <TextBlock Text="🏧" FontSize="40" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Wpłata / Wypłata" FontSize="18" FontWeight="Bold" Foreground="White" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+    </Grid>
+</Page>

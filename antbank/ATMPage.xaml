@@ -1,0 +1,28 @@
+﻿<Page x:Class="antbank.ATMPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Bankomat">
+
+    <Grid Margin="40">
+        <Button Content="&lt; Powrót" HorizontalAlignment="Left" VerticalAlignment="Top" 
+                Background="Transparent" Foreground="Gray" Click="BtnBack_Click"/>
+
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="400">
+            <TextBlock Text="BANKOMAT" FontSize="30" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{StaticResource SecondaryColor}" Margin="0,0,0,40"/>
+
+            <TextBlock Text="KWOTA OPERACJI" FontSize="12" Foreground="Gray" Margin="5,0,0,5"/>
+            <TextBox x:Name="txtAmount" FontSize="24" HorizontalContentAlignment="Center" Margin="0,0,0,30"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Content="WPŁAĆ" Background="{StaticResource SecondaryColor}" Click="BtnDeposit_Click" Height="60"/>
+                <Button Grid.Column="2" Content="WYPŁAĆ" Background="{StaticResource DangerColor}" Foreground="White" Click="BtnWithdraw_Click" Height="60"/>
+            </Grid>
+        </StackPanel>
+    </Grid>
+</Page>
